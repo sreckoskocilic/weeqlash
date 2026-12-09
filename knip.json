@@ -1,16 +1,18 @@
 {
   "workspaces": {
     ".": {
-      "entry": ["tests/*.test.js", "tests/*.spec.js", "tests/test-utils.js"],
-      "project": ["tests/**/*.js"],
+      "entry": [
+        "tests/*.test.js",
+        "tests/*.spec.js",
+        "tests/test-utils.js",
+        "client/js/admin-confirm.js",
+        "client/js/main.js"
+      ],
+      "project": ["tests/**/*.js", "client/js/**/*.js"],
       "ignoreDependencies": ["dotenv"]
     },
     "server": {
       "project": ["**/*.{js,ts}"]
-    },
-    "client": {
-      "entry": ["js/admin-confirm.js"],
-      "project": ["js/**/*.js"]
     }
   },
   "ignoreBinaries": ["redis-cli"]

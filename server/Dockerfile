@@ -5,7 +5,6 @@ WORKDIR /app
 RUN apk add --no-cache libstdc++ tini
 COPY package.json package-lock.json ./
 COPY server/package.json ./server/
-COPY client/package.json ./client/
 RUN apk add --no-cache --virtual .build-deps python3 make g++ \
   && npm ci --workspace=server --omit=dev \
   && apk del .build-deps
