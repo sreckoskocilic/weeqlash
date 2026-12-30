@@ -1,6 +1,5 @@
 import js from '@eslint/js';
 import globals from 'globals';
-import html from 'eslint-plugin-html';
 import tseslint from 'typescript-eslint';
 
 const sharedRules = {
@@ -100,22 +99,6 @@ export default [
   {
     files: ['client/js/**/*.js'],
     ...js.configs.recommended,
-    languageOptions: {
-      ecmaVersion: 2022,
-      sourceType: 'module',
-      globals: { ...globals.browser },
-    },
-    rules: {
-      ...js.configs.recommended.rules,
-      ...sharedRules,
-      'no-console': ['error', { allow: ['warn', 'error'] }],
-    },
-  },
-
-  // Client HTML — inline scripts
-  {
-    files: ['client/**/*.html'],
-    plugins: { html },
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',
